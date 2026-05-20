@@ -1,0 +1,327 @@
+D:\82261\KoopmanLab-main\venv\Scripts\python.exe D:\82261\KoopmanLab-main\KoopmanLab-main\power_test_tlr.py 
+============================================================
+Step 0: TLR Initialization
+============================================================
+
+============================================================
+Step 1: Data Loading and Preprocessing
+============================================================
+✓ Data loaded successfully
+  - Time step: 0.000239 s
+  - Data length: 20018 steps
+  - Total duration: 20.00 s
+  - Nodes: 14 (GFM: 5, GFL: 3)
+
+============================================================
+Step 2: Angular Velocity to Frequency Conversion
+============================================================
+✓ Frequency conversion completed
+  - COI frequency range: [18.8629, 50.0043] Hz
+  - Node 1 frequency range: [49.8620, 50.0074] Hz
+  - Node 11 frequency range: [0.0000, 50.0060] Hz
+
+============================================================
+Step 3: Data Preparation
+============================================================
+✓ Data preparation completed
+  - Data shape: (3, 20018) [features, time_steps]
+  - Frequency statistics:
+    - COI: mean=49.9346 Hz, std=0.2288 Hz
+    - Node 1: mean=49.9362 Hz, std=0.0641 Hz
+    - Node 11: mean=49.9336 Hz, std=0.3587 Hz
+✓ Reference TLR computed:
+  - Transient window: [10.0, 11.5]s
+  - Time lag (eta): 5 samples
+  - Reference correlation (GFM-GFL): -0.185959
+  - Transient samples: 1511
+  - Device: cuda
+✓ Sequence data generated
+  - Samples: 19959
+  - Training samples: 15968
+  - Validation samples: 4000
+
+============================================================
+Step 5: Building Predictive Model with TLR Support
+============================================================
+✓ Model built successfully
+  - Input steps: 50
+  - Output steps: 10
+  - Parameters: 28,490
+
+✓ TLR regularization enabled:
+  - Reference correlation: -0.185959
+  - Time lag (eta): 5
+
+============================================================
+Step 6: Model Training (MSE + TLR Regularization)
+============================================================
+Starting training (50 epochs)...
+  - λ_TLR (TLR weight): 0.001
+  - TLR activated in transient window: [10.0, 11.5]s
+  Epoch  10/50 | Loss: 0.002707 | MSE: 0.002680 | TLR: 0.027158
+  Epoch  20/50 | Loss: 0.001821 | MSE: 0.001808 | TLR: 0.013349
+  Epoch  30/50 | Loss: 0.001628 | MSE: 0.001626 | TLR: 0.002417
+  Epoch  40/50 | Loss: 0.001755 | MSE: 0.001745 | TLR: 0.009721
+  Epoch  50/50 | Loss: 0.001843 | MSE: 0.001819 | TLR: 0.023863
+✓ Training completed
+
+============================================================
+Step 7: Prediction and Evaluation
+============================================================
+✓ Prediction performance metrics:
+  - Overall RMSE: 0.012070 Hz
+  - Overall MAE:  0.007105 Hz
+  - COI Frequency        | RMSE: 0.011116 Hz | MAE: 0.007483 Hz
+  - Node 1 (GFM)         | RMSE: 0.003117 Hz | MAE: 0.002098 Hz
+  - Node 11 (GFL)        | RMSE: 0.017430 Hz | MAE: 0.011733 Hz
+
+============================================================
+Step 8: Full Timeline Prediction with TLR Regularization
+============================================================
+✓ Full timeline prediction completed
+  - Prediction shape: (3, 20018)
+  - Prediction range (COI): [18.8629, 50.0054] Hz
+
+============================================================
+Step 9: Multi-step Rolling Prediction
+============================================================
+✓ Rolling prediction completed
+  - Prediction range: 10.0s - 11.5s
+  - Data shape: (3, 3, 1510)
+
+============================================================
+Step 10: Plotting Results
+============================================================
+✓ Comparison figure saved: koopman_tlr_comparison.png
+✓ Training curve saved: training_loss_tlr.png
+✓ Error analysis saved: error_distribution_tlr.png
+✓ Transient analysis saved: transient_analysis_tlr.png
+
+============================================================
+✓✓✓ All Steps Completed Successfully! ✓✓✓
+============================================================
+
+Generated Files:
+  1. koopman_tlr_comparison.png       (Main comparison 10-12s)
+  2. training_loss_tlr.png             (Training dynamics with TLR)
+  3. error_distribution_tlr.png        (Error analysis)
+  4. transient_analysis_tlr.png        (Transient window 10-11.5s)
+
+📊 TLR Regularization Summary:
+  - λ_TLR: 0.001
+  - Reference correlation: -0.185959
+  - Time lag (η): 5 samples
+  - Activation window: [10.0, 11.5]s
+  - Network structure: UNCHANGED (weak regularization only)
+============================================================
+
+进程已结束，退出代码为 0
+
+
+
+
+
+D:\82261\KoopmanLab-main\venv\Scripts\python.exe D:\82261\KoopmanLab-main\KoopmanLab-main\gfm_gfl_correlation_viz.py 
+======================================================================
+GFM-GFL Correlation Analysis (FIXED)
+======================================================================
+✓ Reference correlation (EMT): -0.185959
+
+Training models...
+  Training KON+TLR (λ=1e-3)...
+  ✓ KON+TLR completed
+  Training Baseline KON (λ=0)...
+  ✓ Baseline completed
+
+======================================================================
+Extracting transient window predictions...
+======================================================================
+Transient window: 1511 samples
+Time range: [10.00, 11.50]s
+
+Generating full timeline predictions...
+✓ Full timeline predictions completed
+
+Prediction stats (transient window):
+  GFM (EMT):       49.862007 - 49.999885 Hz
+  GFM (KON+TLR):   49.870244 - 49.993197 Hz
+  GFM (Baseline):  49.873716 - 49.996219 Hz
+
+======================================================================
+Computing correlations...
+======================================================================
+
+Difference stats (η=5):
+  ΔfGFM (EMT):       -0.001187 - 0.006871
+  ΔfGFL (EMT):       -0.009104 - 0.020265
+  ΔfGFM (KON+TLR):   -0.003070 - 0.018086
+  ΔfGFL (KON+TLR):   -0.038025 - 0.046807
+
+✓ Correlation Results:
+  EMT reference:      -0.185959
+  KON+TLR (λ=1e-3):   -0.197149
+  Baseline KON (λ=0): -0.241556
+
+✓ Error reduction:
+  Baseline error:      0.055598
+  KON+TLR error:       0.011191
+  Improvement:         0.044407
+
+======================================================================
+Generating visualization plots...
+======================================================================
+✓ Saved: gfm_gfl_correlation_analysis.png
+
+Generating time series comparison...
+✓ Saved: gfm_gfl_timeseries_comparison.png
+
+======================================================================
+CORRELATION ANALYSIS SUMMARY
+======================================================================
+
+Model                     Correlation     Error vs EMT   
+-------------------------------------------------------
+EMT (Reference)           -0.185959       0.000000       
+KON+TLR (λ=1e-3)          -0.197149       0.011191       
+Baseline KON (λ=0)        -0.241556       0.055598       
+-------------------------------------------------------
+
+✓ KON+TLR improves correlation matching by 79.9%
+
+======================================================================
+✓✓✓ Analysis completed!
+======================================================================
+
+进程已结束，退出代码为 0
+
+
+
+
+
+D:\82261\KoopmanLab-main\venv\Scripts\python.exe D:\82261\KoopmanLab-main\KoopmanLab-main\KON+TLR_Lambda_Sensitivity_Analysis.py 
+======================================================================
+KON+TLR λ Sensitivity Analysis
+======================================================================
+Reference correlation: -0.185959
+
+======================================================================
+Starting sensitivity scan over λ = [0, 0.0001, 0.001, 0.01, 0.1]
+======================================================================
+
+======================================================================
+λ = 0
+======================================================================
+  Epoch  10/50 | Train: 0.002284 | Val: 0.007567
+  Epoch  20/50 | Train: 0.001850 | Val: 0.006736
+  Epoch  30/50 | Train: 0.001631 | Val: 0.007884
+  Epoch  40/50 | Train: 0.001627 | Val: 0.005657
+  Epoch  50/50 | Train: 0.001750 | Val: 0.011784
+
+✓ Results for λ=0:
+  - RMSE: 0.023300 Hz
+  - MAE:  0.015390 Hz
+  - RMSE (COI): 0.021458 Hz
+  - RMSE (GFM): 0.006017 Hz
+  - RMSE (GFL): 0.033645 Hz
+  - Best epoch: 1
+  - Val overfitting: 0.013675
+
+======================================================================
+λ = 0.0001
+======================================================================
+  Epoch  10/50 | Train: 0.002259 | Val: 0.003224
+  Epoch  20/50 | Train: 0.001816 | Val: 0.004766
+  Epoch  30/50 | Train: 0.001668 | Val: 0.004162
+  Epoch  40/50 | Train: 0.001656 | Val: 0.003909
+  Epoch  50/50 | Train: 0.001802 | Val: 0.001451
+
+✓ Results for λ=0.0001:
+  - RMSE: 0.006927 Hz
+  - MAE:  0.003840 Hz
+  - RMSE (COI): 0.006379 Hz
+  - RMSE (GFM): 0.001789 Hz
+  - RMSE (GFL): 0.010002 Hz
+  - Best epoch: 6
+  - Val overfitting: 0.008859
+
+======================================================================
+λ = 0.001
+======================================================================
+  Epoch  10/50 | Train: 0.003800 | Val: 0.012287
+  Epoch  20/50 | Train: 0.002044 | Val: 0.009319
+  Epoch  30/50 | Train: 0.001763 | Val: 0.010290
+  Epoch  40/50 | Train: 0.001784 | Val: 0.011058
+  Epoch  50/50 | Train: 0.001910 | Val: 0.007745
+
+✓ Results for λ=0.001:
+  - RMSE: 0.020852 Hz
+  - MAE:  0.014184 Hz
+  - RMSE (COI): 0.019204 Hz
+  - RMSE (GFM): 0.005384 Hz
+  - RMSE (GFL): 0.030111 Hz
+  - Best epoch: 7
+  - Val overfitting: 0.015501
+
+======================================================================
+λ = 0.01
+======================================================================
+  Epoch  10/50 | Train: 0.002960 | Val: 0.010233
+  Epoch  20/50 | Train: 0.002108 | Val: 0.008112
+  Epoch  30/50 | Train: 0.001850 | Val: 0.008579
+  Epoch  40/50 | Train: 0.001937 | Val: 0.008841
+  Epoch  50/50 | Train: 0.002113 | Val: 0.008400
+
+✓ Results for λ=0.01:
+  - RMSE: 0.022368 Hz
+  - MAE:  0.015318 Hz
+  - RMSE (COI): 0.020600 Hz
+  - RMSE (GFM): 0.005776 Hz
+  - RMSE (GFL): 0.032300 Hz
+  - Best epoch: 2
+  - Val overfitting: 0.013403
+
+======================================================================
+λ = 0.1
+======================================================================
+  Epoch  10/50 | Train: 0.003411 | Val: 0.005121
+  Epoch  20/50 | Train: 0.002721 | Val: 0.003561
+  Epoch  30/50 | Train: 0.002380 | Val: 0.004404
+  Epoch  40/50 | Train: 0.002556 | Val: 0.003289
+  Epoch  50/50 | Train: 0.002939 | Val: 0.005039
+
+✓ Results for λ=0.1:
+  - RMSE: 0.018695 Hz
+  - MAE:  0.012705 Hz
+  - RMSE (COI): 0.017217 Hz
+  - RMSE (GFM): 0.004827 Hz
+  - RMSE (GFL): 0.026996 Hz
+  - Best epoch: 2
+  - Val overfitting: 0.009144
+
+======================================================================
+Generating sensitivity analysis plots...
+======================================================================
+✓ Saved: lambda_sensitivity_analysis.png
+
+======================================================================
+SENSITIVITY ANALYSIS SUMMARY TABLE
+======================================================================
+
+λ          RMSE (Hz)    MAE (Hz)     COI        GFM        GFL        Best Ep  Overfit   
+------------------------------------------------------------------------------------------
+0          0.023300     0.015390     0.021458   0.006017   0.033645   1        0.013675
+1e-04      0.006927     0.003840     0.006379   0.001789   0.010002   6        0.008859
+1e-03      0.020852     0.014184     0.019204   0.005384   0.030111   7        0.015501
+1e-02      0.022368     0.015318     0.020600   0.005776   0.032300   2        0.013403
+1e-01      0.018695     0.012705     0.017217   0.004827   0.026996   2        0.009144
+------------------------------------------------------------------------------------------
+
+✓ Optimal λ: 1e-04 (RMSE: 0.006927 Hz)
+✓ Baseline (λ=0) RMSE: 0.023300 Hz
+✓ Best improvement: 70.3%
+
+======================================================================
+✓✓✓ Sensitivity analysis completed! ✓✓✓
+======================================================================
+
+进程已结束，退出代码为 0

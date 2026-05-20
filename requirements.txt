@@ -1,0 +1,9 @@
+# PyTorch 核心依赖（CUDA 11.7版）
+torch==1.13.1+cu117
+torchvision==0.14.1+cu117
+torchaudio==0.13.1
+# 基础依赖
+numpy>=1.23.2
+matplotlib>=3.3.2
+# 目标包
+koopmanlab

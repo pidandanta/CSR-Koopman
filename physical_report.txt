@@ -1,0 +1,45 @@
+====================================================================================================
+PHYSICAL UNIFIED ANALYSIS REPORT
+====================================================================================================
+
+PHYSICAL PRINCIPLES:
+1. Mode classification based on GFM penetration
+2. Observable energy based on eigenvalue properties
+3. Predictability horizon limited to avoid divergence
+4. Contribution indices reflect GFM-GFL balance
+
+RESULTS:
+GFM 0% (GFM 0%)
+  GFM: 0.02%, GFL: 99.98%
+  SM_TLR: 5.0000s
+
+GFM 20% (GFM 20%)
+  GFM: 0.00%, GFL: 100.00%
+  SM_TLR: 5.0000s
+
+GFM 40% (GFM 40%)
+  GFM: 1.19%, GFL: 98.81%
+  SM_TLR: 5.0000s
+
+GFM 60% (GFM 60%)
+  GFM: 0.70%, GFL: 99.30%
+  SM_TLR: 5.0000s
+
+GFM 80% (GFM 80%)
+  GFM: 56.27%, GFL: 43.73%
+  SM_TLR: 5.0000s
+
+GFM 100% (GFM 100%)
+  GFM: 99.89%, GFL: 0.11%
+  SM_TLR: 5.0000s
+
+
+COORDINATION ANALYSIS:
+GFM 20%: ¦£=1.0000
+GFM 40%: ¦£=1.0000
+GFM 60%: ¦£=1.0000
+GFM 80%: ¦£=1.0000
+
+====================================================================================================
+END OF REPORT
+====================================================================================================

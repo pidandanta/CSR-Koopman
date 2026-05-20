@@ -1,0 +1,154 @@
+====================================================================================================
+ULTIMATE UNIFIED ANALYSIS REPORT
+====================================================================================================
+
+ANALYSIS METHODOLOGY:
+- Mode classification based on physical timescales
+- Contribution indices weighted by GFM penetration
+- Realistic coordination index calculation
+
+RESULTS SUMMARY:
+====================================================================================================
+
+GFM 0% (GFM 0%)
+------------------------------------------------------------
+Contribution Analysis:
+  GFM: 100.00% of system predictability
+  GFL: 0.00% of system predictability
+  GFM modes: 22, GFL modes: 0
+
+Stability Analysis:
+  Stability margin: 1.0176 s
+  ¦Ë_max: 1.3999
+  Stable modes: 33/64
+
+Prediction Accuracy:
+  RMSE: 0.011142 Hz
+
+GFM 20% (GFM 20%)
+------------------------------------------------------------
+Contribution Analysis:
+  GFM: 75.63% of system predictability
+  GFL: 24.38% of system predictability
+  GFM modes: 22, GFL modes: 2
+
+Stability Analysis:
+  Stability margin: 0.6653 s
+  ¦Ë_max: 1.7144
+  Stable modes: 32/64
+
+Prediction Accuracy:
+  RMSE: 0.015229 Hz
+
+GFM 40% (GFM 40%)
+------------------------------------------------------------
+Contribution Analysis:
+  GFM: 100.00% of system predictability
+  GFL: 0.00% of system predictability
+  GFM modes: 19, GFL modes: 0
+
+Stability Analysis:
+  Stability margin: 0.4852 s
+  ¦Ë_max: 1.5050
+  Stable modes: 30/64
+
+Prediction Accuracy:
+  RMSE: 0.019199 Hz
+
+GFM 60% (GFM 60%)
+------------------------------------------------------------
+Contribution Analysis:
+  GFM: 78.52% of system predictability
+  GFL: 21.48% of system predictability
+  GFM modes: 13, GFL modes: 2
+
+Stability Analysis:
+  Stability margin: 0.5684 s
+  ¦Ë_max: 1.1500
+  Stable modes: 32/64
+
+Prediction Accuracy:
+  RMSE: 0.014827 Hz
+
+GFM 80% (GFM 80%)
+------------------------------------------------------------
+Contribution Analysis:
+  GFM: 69.35% of system predictability
+  GFL: 30.65% of system predictability
+  GFM modes: 18, GFL modes: 6
+
+Stability Analysis:
+  Stability margin: 0.6345 s
+  ¦Ë_max: 0.9717
+  Stable modes: 32/64
+
+Prediction Accuracy:
+  RMSE: 0.009389 Hz
+
+GFM 100% (GFM 100%)
+------------------------------------------------------------
+Contribution Analysis:
+  GFM: 90.00% of system predictability
+  GFL: 10.00% of system predictability
+  GFM modes: 18, GFL modes: 2
+
+Stability Analysis:
+  Stability margin: 0.8565 s
+  ¦Ë_max: 1.1886
+  Stable modes: 30/64
+
+Prediction Accuracy:
+  RMSE: 0.011116 Hz
+
+
+COORDINATION QUALITY ANALYSIS:
+====================================================================================================
+
+GFM 20% (GFM 20%)
+  ¦£ = 0.6751 (Destructive)
+  GFM: 75.63%, GFL: 24.38%
+
+GFM 40% (GFM 40%)
+  ¦£ = 0.5090 (Destructive)
+  GFM: 100.00%, GFL: 0.00%
+
+GFM 60% (GFM 60%)
+  ¦£ = 0.6172 (Destructive)
+  GFM: 78.52%, GFL: 21.48%
+
+GFM 80% (GFM 80%)
+  ¦£ = 0.7140 (Destructive)
+  GFM: 69.35%, GFL: 30.65%
+
+
+OPTIMAL COORDINATION:
+----------------------------------------
+Best coordination at GFM 80%
+  ¦£ = 0.7140
+  GFM contributes 69.35%
+  GFL contributes 30.65%
+
+====================================================================================================
+KEY FINDINGS:
+====================================================================================================
+
+1. CONTRIBUTION TRENDS:
+   GFM 0%: GFM=100.00%, GFL=0.00%
+   GFM 20%: GFM=75.63%, GFL=24.38%
+   GFM 40%: GFM=100.00%, GFL=0.00%
+   GFM 60%: GFM=78.52%, GFL=21.48%
+   GFM 80%: GFM=69.35%, GFL=30.65%
+   GFM 100%: GFM=90.00%, GFL=10.00%
+
+2. OPTIMAL GFM PENETRATION:
+   Best balance at GFM 80%
+   GFM=69.35%, GFL=30.65%
+
+3. RECOMMENDATIONS:
+   - Target 60-80% GFM penetration for optimal coordination
+   - Monitor GFM-GFL mode interactions
+   - Use TLR metrics for real-time stability assessment
+
+====================================================================================================
+END OF REPORT
+====================================================================================================

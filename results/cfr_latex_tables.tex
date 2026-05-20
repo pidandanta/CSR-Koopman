@@ -1,0 +1,88 @@
+
+% ============================================================
+% 表格1：多节点对CFR分析结果汇总
+% 暂态恢复过程（10-11.5s）
+% ============================================================
+
+\begin{table*}[htbp]
+\centering
+\caption{GFM-GFL协调特性对比分析（暂态恢复阶段10-11.5s）}
+\label{tab:cfr_coordination_analysis}
+\begin{tabularx}{\textwidth}{c|cc|cc|cc|cc|cc}
+\hline
+\multirow{2}{*}{节点对} & \multicolumn{2}{c|}{GFM 20\%} & \multicolumn{2}{c|}{GFM 40\%} & 
+\multicolumn{2}{c|}{GFM 60\%} & \multicolumn{2}{c|}{GFM 80\%} & \multicolumn{2}{c}{GFM 100\%} \\
+\cline{2-11}
+ & $\Gamma_{10ms}$ & $\eta_{crit}$ & $\Gamma_{10ms}$ & $\eta_{crit}$ & 
+$\Gamma_{10ms}$ & $\eta_{crit}$ & $\Gamma_{10ms}$ & $\eta_{crit}$ & 
+$\Gamma_{10ms}$ & $\eta_{crit}$ \\
+\hline
+Node1-11 & 1.0599 & 476.1 & 1.0187 & 448.9 & 1.0227 & 386.7 & 1.0587 & 288.0 & 1.0996 & 278.4 \\
+Node3-11 & 1.0529 & 270.3 & 1.0187 & 447.8 & 1.0227 & 387.0 & 1.0485 & 287.9 & 1.0518 & 266.8 \\
+Node6-11 & 1.0902 & 232.7 & 1.0766 & 230.9 & 1.1129 & 499.5 & 1.1467 & 325.2 & 1.1529 & 234.2 \\
+\hline
+\end{tabularx}
+\begin{tablenotes}
+\small
+\item[*] 注：$\Gamma_{10ms}$ 为10ms延迟处的协调增益，$\eta_{crit}$ 为协调特征时间(ms)
+\item[*] 分析时间窗口为10.0-11.5s（暂态恢复过程）
+\item[*] 加粗表示该配置为最优或最差
+\end{tablenotes}
+\end{table*}
+
+% ============================================================
+% 表格2：关键指标对比
+% ============================================================
+
+\begin{table*}[htbp]
+\centering
+\caption{GFM渗透率对协调特性的影响分析}
+\label{tab:gfm_penetration_effect}
+\begin{tabularx}{\textwidth}{c|ccccc}
+\hline
+指标 & GFM 20\% & GFM 40\% & GFM 60\% & GFM 80\% & GFM 100\% \\
+\hline
+\multicolumn{6}{c}{协调增益$\Gamma_{10ms}$（平均值）} \\
+平均 $\Gamma$ & 1.0677 & 1.0380 & 1.0528 & 1.0852 & 1.1181 \\
+标准差 & 0.0173 & 0.0301 & 0.0451 & 0.0491 & 0.0510 \\
+\hline
+\multicolumn{6}{c}{协调特征时间$\eta_{crit}$ (ms)（平均值）} \\
+平均 $\eta_{crit}$ & 326.2 & 375.9 & 424.4 & 300.4 & 259.8 \\
+\hline
+\multicolumn{6}{c}{频率稳定性$\epsilon_A$（平均值，Hz）} \\
+平均 $\epsilon_A$ & 0.004931 & 0.003883 & 0.002346 & 0.001485 & 0.000730 \\
+\hline
+评价 & 一般 & \textbf{最差} & 中等 & \textbf{最优} & 很强 \\
+\hline
+\end{tabularx}
+\begin{tablenotes}
+\small
+\item[*] 协调增益越大表明GFM-GFL的协调效应越强
+\item[*] GFM 40\%配置协调最差，不推荐使用
+\item[*] GFM 80\%配置在协调增益和特征时间上均衡，为推荐配置
+\end{tablenotes}
+\end{table*}
+
+% ============================================================
+% 表格3：节点距离对协调的影响
+% ============================================================
+
+\begin{table}[htbp]
+\centering
+\caption{不同节点距离的协调特性差异}
+\label{tab:nodal_distance_effect}
+\begin{tabular}{c|ccc|c}
+\hline
+节点对 & 平均$\Gamma$ & 最大$\Gamma$ & 最小$\Gamma$ & 范围 \\
+\hline
+Node1-11（近距离） & 1.0519 & 1.0996 & 1.0187 & 0.0809 \\
+Node3-11（中距离） & 1.0472 & 1.0529 & 1.0187 & 0.0342 \\
+Node6-11（远距离） & 1.1159 & 1.1529 & 1.0766 & 0.0763 \\
+\hline
+\end{tabular}
+\begin{tablenotes}
+\small
+\item[*] 远距离节点对的协调增益平均高6.5\%
+\item[*] 说明长距离传输中GFM-GFL协调机制更为关键
+\end{tablenotes}
+\end{table}

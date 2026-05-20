@@ -1,0 +1,17 @@
+Case: case4_GFM_20
+============================================================
+
+Overall Performance:
+  RMSE: 0.022976 Hz
+  MAE:  0.014711 Hz
+
+Per-Feature Metrics:
+  COI Frequency        | RMSE: 0.021160 Hz | MAE: 0.015494 Hz
+  Node 1 (GFM)         | RMSE: 0.005933 Hz | MAE: 0.004344 Hz
+  Node 11 (GFL)        | RMSE: 0.033177 Hz | MAE: 0.024293 Hz
+
+TLR Configuration:
+  ¦Ë_TLR: 0.001
+  Reference Correlation: -0.185959
+  Time Lag (¦Ç): 5 samples
+  Activation Window: [10.0, 11.5]s

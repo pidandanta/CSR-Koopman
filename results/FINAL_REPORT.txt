@@ -1,0 +1,46 @@
+================================================================================
+GFM PENETRATION SCAN - FINAL ANALYSIS REPORT
+================================================================================
+
+EXPERIMENT SETUP
+----------------------------------------
+Total cases analyzed: 6
+Successful: 6
+Failed: 0
+Output directory: D:\82261\KoopmanLab-main\KoopmanLab-main\results
+
+CASE DETAILS
+----------------------------------------
+case4_GFM_0         : SUCCESS
+case4_GFM_20        : SUCCESS
+case4_GFM_40        : SUCCESS
+case4_GFM_60        : SUCCESS
+case4_GFM_80        : SUCCESS
+case4_GFM_100       : SUCCESS
+
+================================================================================
+FILES GENERATED
+----------------------------------------
+For each case:
+  - koopman_results.mat (MATLAB data file)
+  - koopman_tlr_comparison.png/.svg (main comparison plot)
+  - training_loss_tlr.png/.svg (training curves)
+  - error_distribution_tlr.png/.svg (error analysis)
+  - gfm_XX_analysis.png/.svg (GFM-specific analysis)
+  - metrics_summary.txt (detailed metrics)
+
+Cross-case analysis:
+  - GFM_Performance_Comparison.png/.svg (4-panel comparison)
+  - GFM_Summary_Table.png/.svg (summary table)
+  - GFM_Analysis_Report.txt (detailed report)
+  - FINAL_REPORT.txt (this file)
+
+================================================================================
+CONCLUSION
+================================================================================
+The analysis successfully evaluated KON with TLR regularization across
+6 GFM penetration levels. The results provide insights into optimal GFM
+penetration ranges for system stability and prediction accuracy.
+
+Refer to GFM_Analysis_Report.txt for detailed findings.
+================================================================================

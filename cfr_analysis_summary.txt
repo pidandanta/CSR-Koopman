@@ -1,0 +1,10 @@
+CFR ANALYSIS SUMMARY
+==================================================
+Optimal Configuration: 60% GFM
+Peak Gamma_eta: 3.2
+50ms Performance: 1.1
+
+Key Recommendations:
+1. Use recommended GFM penetration
+2. Focus on 50ms coordination window
+3. Improve system stability

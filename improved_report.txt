@@ -1,0 +1,147 @@
+====================================================================================================
+IMPROVED UNIFIED ANALYSIS REPORT
+====================================================================================================
+
+METHODOLOGY IMPROVEMENTS:
+1. Lower ¦Á_crit=0.1 for better SM_TLR discrimination
+2. Physical mode classification based on time constants
+3. Robust ¦Ç_k calculation with bounds
+4. Comprehensive observable energy weighting
+
+RESULTS SUMMARY:
+====================================================================================================
+
+GFM 0% (GFM 0%)
+------------------------------------------------------------
+Contribution Analysis:
+  GFM: 99.87% of system predictability
+  GFL: 0.13% of system predictability
+
+Stability Analysis:
+  SM_TLR: 20.0000 s
+  ¦Ë_max: 1.3999
+  Mean damping: 0.6242
+  Predictability horizon: 2.9162 s
+
+Prediction Accuracy:
+  RMSE: 0.011142 Hz
+
+GFM 20% (GFM 20%)
+------------------------------------------------------------
+Contribution Analysis:
+  GFM: 99.90% of system predictability
+  GFL: 0.10% of system predictability
+
+Stability Analysis:
+  SM_TLR: 20.0000 s
+  ¦Ë_max: 1.7144
+  Mean damping: 0.5304
+  Predictability horizon: 2.0325 s
+
+Prediction Accuracy:
+  RMSE: 0.015229 Hz
+
+GFM 40% (GFM 40%)
+------------------------------------------------------------
+Contribution Analysis:
+  GFM: 99.88% of system predictability
+  GFL: 0.12% of system predictability
+
+Stability Analysis:
+  SM_TLR: 20.0000 s
+  ¦Ë_max: 1.5050
+  Mean damping: 0.6157
+  Predictability horizon: 1.5987 s
+
+Prediction Accuracy:
+  RMSE: 0.019199 Hz
+
+GFM 60% (GFM 60%)
+------------------------------------------------------------
+Contribution Analysis:
+  GFM: 99.99% of system predictability
+  GFL: 0.01% of system predictability
+
+Stability Analysis:
+  SM_TLR: 20.0000 s
+  ¦Ë_max: 1.1500
+  Mean damping: 0.6356
+  Predictability horizon: 2.0276 s
+
+Prediction Accuracy:
+  RMSE: 0.014827 Hz
+
+GFM 80% (GFM 80%)
+------------------------------------------------------------
+Contribution Analysis:
+  GFM: 99.92% of system predictability
+  GFL: 0.08% of system predictability
+
+Stability Analysis:
+  SM_TLR: 20.0000 s
+  ¦Ë_max: 0.9717
+  Mean damping: 0.6890
+  Predictability horizon: 1.9374 s
+
+Prediction Accuracy:
+  RMSE: 0.009389 Hz
+
+GFM 100% (GFM 100%)
+------------------------------------------------------------
+Contribution Analysis:
+  GFM: 99.89% of system predictability
+  GFL: 0.11% of system predictability
+
+Stability Analysis:
+  SM_TLR: 20.0000 s
+  ¦Ë_max: 1.1886
+  Mean damping: 0.5592
+  Predictability horizon: 2.3449 s
+
+Prediction Accuracy:
+  RMSE: 0.011116 Hz
+
+
+COORDINATION QUALITY ANALYSIS:
+====================================================================================================
+
+GFM 20% (GFM 20%)
+  ¦£ = 1.0000 (Neutral)
+  GFM: 99.90%, GFL: 0.10%
+
+GFM 40% (GFM 40%)
+  ¦£ = 1.0000 (Neutral)
+  GFM: 99.88%, GFL: 0.12%
+
+GFM 60% (GFM 60%)
+  ¦£ = 1.0000 (Neutral)
+  GFM: 99.99%, GFL: 0.01%
+
+GFM 80% (GFM 80%)
+  ¦£ = 1.0000 (Neutral)
+  GFM: 99.92%, GFL: 0.08%
+
+
+OPTIMAL COORDINATION:
+Best at GFM 20%
+  ¦£ = 1.0000
+  GFM contribution: 99.90%
+  GFL contribution: 0.10%
+
+====================================================================================================
+RECOMMENDATIONS:
+====================================================================================================
+
+1. OPTIMAL GFM PENETRATION:
+   Based on stability (¦Ë_max): GFM 80%
+   Based on predictability (SM_TLR): GFM 0%
+   Based on contribution balance: GFM 0%
+
+2. SYSTEM OPTIMIZATION:
+   - Target GFM penetration 60-80% for best performance
+   - Monitor coordination index ¦£ for controller tuning
+   - Use contribution indices to balance GFM/GFL control
+
+====================================================================================================
+END OF IMPROVED ANALYSIS REPORT
+====================================================================================================

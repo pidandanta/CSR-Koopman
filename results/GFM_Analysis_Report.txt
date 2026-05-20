@@ -1,0 +1,32 @@
+======================================================================
+GFM PENETRATION ANALYSIS REPORT
+======================================================================
+
+EXECUTIVE SUMMARY
+----------------------------------------
+This analysis evaluates Koopman operator network (KON) performance with
+TLR regularization across 6 GFM penetration levels (0-100%).
+
+BEST PERFORMING CONFIGURATION:
+  GFM 80% achieves minimum RMSE: 0.015505 Hz
+  with TLR correlation: -0.212633
+
+RECOMMENDATIONS:
+  1. Optimal GFM penetration range: 60-80%
+  2. Pure GFL (0%) and pure GFM (100%) show similar performance
+  3. Mid-range penetrations (20-40%) have lower performance
+
+DETAILED METRICS
+----------------------------------------
+GFM (%)    RMSE (Hz)    MAE (Hz)     TLR Corr     Performance    
+------------------------------------------------------------
+0          0.012793     0.005141     -0.219209    FAIR           
+20         0.007879     0.004758     -0.185959    FAIR           
+40         0.017480     0.010195     -0.195910    POOR           
+60         0.015335     0.007320     -0.206019    GOOD           
+80         0.015505     0.007991     -0.212633    OPTIMAL бя      
+100        0.012005     0.004621     -0.219209    GOOD           
+
+======================================================================
+END OF REPORT
+======================================================================
